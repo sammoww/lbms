@@ -27,4 +27,12 @@ public class Author {
     @OneToMany(mappedBy = "author",cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Book> books;
 
+    @Override
+    public String toString() {
+        return "Author{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", books=" + books +
+                '}';
+    }
 }

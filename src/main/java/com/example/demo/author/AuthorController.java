@@ -1,5 +1,6 @@
 package com.example.demo.author;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,12 +30,12 @@ public class AuthorController {
     }
 
     @PostMapping("/updateAuthor/{id}")
-    public Author updateAuthor(@PathVariable Integer id, @RequestBody Author author){
+    public ResponseEntity<String> updateAuthor(@PathVariable Integer id, @RequestBody Author author){
         return authorService.updateAuthor(id,author);
     }
 
     @DeleteMapping("/deleteAuthor/{id}")
-    public void deleteAuthor(@PathVariable Integer id){
-        authorService.deleteAuthor(id);
+    public ResponseEntity<String> deleteAuthor(@PathVariable Integer id){
+        return authorService.deleteAuthor(id);
     }
 }
