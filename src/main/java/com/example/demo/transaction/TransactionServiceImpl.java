@@ -1,5 +1,7 @@
 package com.example.demo.transaction;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,12 +15,10 @@ public class TransactionServiceImpl implements TransactionService {
     }
 
     @Override
-    public Transaction addRecord(Transaction transaction) {
-//        Account addAcc = new Account();
-//
-//        = account.getBook().getId();
+    public ResponseEntity<Transaction> addRecord(Transaction transaction) {
+//        return transactionRepo.save(transaction);
+        return new ResponseEntity<>(transactionRepo.save(transaction), HttpStatus.OK);
 
-        return transactionRepo.save(transaction);
     }
 
     @Override

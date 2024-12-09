@@ -13,14 +13,12 @@ public class TransactionController {
     private final TransactionService transactionService;
 
     public TransactionController(TransactionService transactionService) {
-        this.transactionService = transactionService
-        ;
+        this.transactionService = transactionService;
     }
 
     @PostMapping("/saveRecord")
     public ResponseEntity<Transaction> addAccount(@RequestBody Transaction transaction){
-        System.out.println("controller called");
-        return new ResponseEntity<>(transactionService.addRecord(transaction), HttpStatus.OK);
+        return transactionService.addRecord(transaction);
     }
 
     @GetMapping("/getHistory/{id}")

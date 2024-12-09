@@ -1,16 +1,18 @@
 package com.example.demo.book;
 
+import org.springframework.http.ResponseEntity;
+
 import java.util.List;
 import java.util.Optional;
 
 public interface BookService {
-    Optional<Book> getBookByIsbn(int isbn);
+    Book getBookByIsbn(int isbn);
 
     Book addBook(Book book);
 
-    Book updateBook(int isbn, Book bookDetails);
+    ResponseEntity<String> updateBook(int isbn, Book bookDetails);
 
-    void deleteBook(int isbn);
+    ResponseEntity<String> deleteBook(int isbn);
 
     List<Book> getAllBooks();
 }

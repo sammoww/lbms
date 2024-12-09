@@ -1,5 +1,6 @@
 package com.example.demo.author;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -7,8 +8,8 @@ import java.util.List;
 @Service
 public interface AuthorService {
     Author createAuthor(Author author);
-    void deleteAuthor(Integer id);
+    ResponseEntity<String> deleteAuthor(Integer id);
     Author readAuthor(Integer id);
     List<Author> readAuthors();
-    Author updateAuthor(Integer id,Author author);
+    ResponseEntity<String> updateAuthor(Integer id, Author author);
 }
